@@ -1,0 +1,22 @@
+<html>
+    <form action="{{ url_for('index') }}" method="POST">
+        <label>First name:</label><br>
+        <input name="fname" type="text" id="fname" name="fname" placeholder="John" required><br>
+        <label>Last name:</label><br>
+        <input name="lname" type="text" id="lname" name="lname" placeholder="Doe" required><br><br>
+        <label for="message">Your message</label><br>
+        <textarea name="message" rows="10px" cols="50px" placeholder="Write your message here" required></textarea><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <div>
+        <ul>
+            {% for entry in guestbook %}
+                <li>{{ entry.name }}</li>
+                <p>{{ entry.message }}</p>
+            {% else %}
+                <li>No entries yet!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</html>
